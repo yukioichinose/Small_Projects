@@ -1,0 +1,22 @@
+# sync_ideas 設定ファイル
+# このファイルを config.yaml にコピーして、自分の環境に合わせて編集してください。
+# cp config.yaml.example config.yaml
+
+# Obsidian Vault のパス（~ はホームディレクトリに展開されます）
+obsidian_vault_path: "~/Documents/Obsidian/MyVault"
+
+# Vault 内の保存先サブフォルダ
+obsidian_subfolder: "Ideas/Claude"
+
+# 同期モード: "copy" (ファイルコピー) or "symlink" (シンボリックリンク)
+# symlink は同じマシンで使う場合に便利（変更が即時反映）
+# copy はクラウド同期（iCloud, Dropbox等）を使う場合に安全
+sync_mode: "copy"
+
+# アイデア保存時に自動でObsidianに同期するか
+auto_sync: true
+
+# デフォルトのタグ（全てのアイデアに付与される）
+default_tags:
+  - "from-claude"
+  - "inbox"

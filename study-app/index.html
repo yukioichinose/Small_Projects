@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>勉強アプリ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ホーム画面 -->
+    <section id="home" class="screen active">
+      <header class="app-header">
+        <h1 id="set-title">勉強アプリ</h1>
+        <p id="set-desc" class="muted"></p>
+      </header>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num" id="stat-total">0</span>
+          <span class="stat-label">問題数</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-accuracy">-</span>
+          <span class="stat-label">正答率</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-flagged">0</span>
+          <span class="stat-label">フラグ</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-wrong">0</span>
+          <span class="stat-label">要復習</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="category-select">カテゴリ</label>
+        <select id="category-select"></select>
+      </div>
+
+      <div class="field">
+        <label class="checkbox">
+          <input type="checkbox" id="shuffle-toggle" checked />
+          <span>問題をシャッフルする</span>
+        </label>
+      </div>
+
+      <div class="button-stack">
+        <button class="btn primary" id="start-all">学習をはじめる</button>
+        <button class="btn" id="start-wrong">要復習だけ解く</button>
+        <button class="btn" id="start-flagged">フラグ問題を解く</button>
+      </div>
+
+      <button class="btn ghost danger" id="reset-progress">学習記録をリセット</button>
+    </section>
+
+    <!-- クイズ画面 -->
+    <section id="quiz" class="screen">
+      <header class="quiz-header">
+        <button class="icon-btn" id="quit-quiz" aria-label="ホームに戻る">&larr;</button>
+        <div class="progress">
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          <span id="progress-text" class="muted">0 / 0</span>
+        </div>
+        <button class="icon-btn flag-btn" id="flag-btn" aria-label="フラグ">&#9873;</button>
+      </header>
+
+      <main class="quiz-body">
+        <span class="badge" id="q-category"></span>
+        <p class="question-text" id="q-text"></p>
+        <p class="hint muted" id="q-hint"></p>
+        <div class="choices" id="choices"></div>
+      </main>
+
+      <div class="explanation" id="explanation" hidden>
+        <h3 id="result-label"></h3>
+        <p id="explanation-text"></p>
+      </div>
+
+      <footer class="quiz-footer">
+        <button class="btn primary" id="submit-btn">回答する</button>
+        <button class="btn primary" id="next-btn" hidden>次の問題</button>
+      </footer>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="result" class="screen">
+      <header class="app-header">
+        <h1>おつかれさま！</h1>
+      </header>
+      <div class="result-summary">
+        <div class="result-score" id="result-score">0%</div>
+        <p id="result-detail" class="muted"></p>
+      </div>
+      <div class="button-stack">
+        <button class="btn primary" id="retry-wrong" hidden>間違えた問題を解き直す</button>
+        <button class="btn" id="back-home">ホームに戻る</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
